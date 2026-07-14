@@ -1,0 +1,26 @@
+{
+  "$comment": "Thin task-gate plugin. Calls a configurable endpoint before a flagged task runs; surfaces pass/fail. Zero scoring logic in this repo. Manifest shape mirrors Claude-Iteration-Loop/dc-modules/plugin.json.",
+  "id": "cowork-task-gate",
+  "name": "Cowork Task Gate",
+  "shortName": "TaskGate",
+  "version": "0.1.0",
+  "surface": "cowork",
+  "slot_type": "dev-toolkit",
+  "compatible_versions": "^8.0",
+  "author": "FizzNetwork.xyz",
+  "description": "Pre-task gate: for tasks matching trigger_tags (default deploy/publish), POST a short generic summary to endpoint_url and surface the returned pass/fail. Thin client only -- no scoring logic ships in this plugin. Fail-open (warns, never silently blocks) on unreachable/malformed endpoint.",
+  "provides": ["task_gate"],
+  "config": {
+    "endpoint_url": { "required": true, "description": "POST {task_summary, task_type} -> {pass, score, message}." },
+    "trigger_tags": { "default": ["deploy", "publish"], "description": "Only tasks with these tags are gated." }
+  },
+  "chip": {
+    "tagline": "Pre-task gate -- summary in, pass/fail out, engine stays private",
+    "category": "devtools",
+    "rarity": "common",
+    "download_size_bytes": 0
+  },
+  "_versionChain": [
+    { "v": "0.1.0", "date": "2026-07-10", "topic": "thin task-gate scaffold (hitlist #7)" }
+  ]
+}
